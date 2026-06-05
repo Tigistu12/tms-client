@@ -6,6 +6,10 @@ dist/
 *.js
 *.map
 
+# TypeScript declaration files
+*.d.ts
+*.d.ts.map
+
 # Logs
 npm-debug.log*
 yarn-debug.log*
