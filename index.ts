@@ -46,7 +46,7 @@
  *************************************************/
 
 import { parseStudent } from "./models/student.model.js";
-
+import {type AssessmentItem, calculateGrade } from "./models/assessment.model.js";
 console.log(
   parseStudent({
     id: "STU-001",
@@ -58,3 +58,24 @@ parseStudent({
   id: 42,
   name: "Test",
 });
+
+// session  2
+const quiz: AssessmentItem ={
+  id: "QUIZ-001",
+  kind: "quiz",
+  title: "SQL Basics",
+  correctAnswers: 8,
+  totalQuestions: 10,
+};
+
+const lab: AssessmentItem = {
+  id: "LAB-001",
+  kind: "lab",
+  title: "REST API Project",
+  functionalityScore: 85,
+  codeQualityScore: 90,
+};
+
+console.log(`Quiz grade: ${calculateGrade(quiz)}%`);//80
+console.log(`Lab grade: ${calculateGrade(lab)}%`);//87
+
